@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CieloNocturno
+  m_Shader: {fileID: 4800000, guid: 64f4a77b0e3b6334da55b415098aa76c, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Densidad: 0.08
+    - _Estrellas: 1.8
+    - _TamanoLuna: 1.6
+    m_Colors:
+    - _Cenit: {r: 0.002, g: 0.004, b: 0.014, a: 1}
+    - _Horizonte: {r: 0.01, g: 0.017, b: 0.042, a: 1}
+    - _Luna: {r: 1.6, g: 1.6, b: 1.45, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
