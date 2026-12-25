@@ -49,7 +49,7 @@ namespace FrecuenciaKynx.Player
             if (playerCamera == null) return;
 
             Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
-            if (Physics.Raycast(ray, out RaycastHit hit, interactRange))
+            if (LineOfSight.Aim(ray, interactRange, transform, out RaycastHit hit))
             {
                 IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
                 if (interactable != null)

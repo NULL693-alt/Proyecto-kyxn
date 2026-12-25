@@ -13,6 +13,8 @@ namespace FrecuenciaKynx.Player
 
         [SerializeField] private Animator animator;
         [SerializeField] private Transform hips;
+        [Tooltip("Huesos que giran con la cámara para que los brazos y el arma apunten a donde se mira.")]
+        [SerializeField] private Transform[] aimBones;
 
         [Header("Velocidad original de cada animación (m/s)")]
         [SerializeField] private float runClipSpeed = 3.2f;
@@ -23,6 +25,8 @@ namespace FrecuenciaKynx.Player
         [SerializeField] private float jumpStartTime = 0.8f;
 
         private PlayerController controller;
+        private Transform cameraTransform;
+        private Pose[] animatedPoses;
         private float standingHipHeight;
         private string currentAnimation;
 
@@ -30,10 +34,19 @@ namespace FrecuenciaKynx.Player
         {
             controller = GetComponent<PlayerController>();
             standingHipHeight = hips.localPosition.y;
+            cameraTransform = GetComponentInChildren<Camera>().transform;
+            animatedPoses = new Pose[aimBones.Length];
+            SaveAnimatedPoses();
         }
 
         private void Update()
         {
+            // Las animaciones no escriben la posición de estos huesos: sin esto el giro se acumularía.
+            for (int i = 0; i < aimBones.Length; i++)
+            {
+                aimBones[i].SetLocalPositionAndRotation(animatedPoses[i].position, animatedPoses[i].rotation);
+            }
+
             Vector2 velocity = controller.MoveVelocity;
 
             if (controller.IsJumping)
@@ -67,6 +80,22 @@ namespace FrecuenciaKynx.Player
         {
             // Las animaciones desplazan la cadera, pero quien mueve al jugador es el CharacterController.
             hips.localPosition = new Vector3(0f, Mathf.Min(hips.localPosition.y, standingHipHeight), 0f);
+
+            SaveAnimatedPoses();
+            Vector3 pivot = cameraTransform.position;
+            Quaternion pitch = cameraTransform.rotation * Quaternion.Inverse(transform.rotation);
+            foreach (Transform bone in aimBones)
+            {
+                bone.SetPositionAndRotation(pivot + pitch * (bone.position - pivot), pitch * bone.rotation);
+            }
+        }
+
+        private void SaveAnimatedPoses()
+        {
+            for (int i = 0; i < aimBones.Length; i++)
+            {
+                aimBones[i].GetLocalPositionAndRotation(out animatedPoses[i].position, out animatedPoses[i].rotation);
+            }
         }
 
         private void Play(string animation, float speed, float startTime = 0f)

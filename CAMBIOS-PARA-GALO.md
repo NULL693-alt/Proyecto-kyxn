@@ -1,14 +1,42 @@
 # Cambios en Proyecto-kyxn, para Galo
 
-Fecha: 24 de diciembre de 2026. Parte de tu commit `316388b` ("Modificado").
+Actualizado el 25 de diciembre de 2026. Incluye tu último commit, `9d6c706` ("Para Luisillo Actualizado").
+
+**Si ya leíste la versión anterior, lo nuevo está en «Novedades del 25 de diciembre».**
 
 > **Importante**
 > - Estos cambios ya están en `main`, en GitHub.
-> - **No edites `SampleScene`** hasta que hagas pull. Cambió mucho, y si la tocas antes habrá un conflicto difícil de arreglar.
+> - **No edites `SampleScene` ni el prefab `Jugador`** hasta que hagas pull. Cambiaron mucho, y si los tocas antes habrá un conflicto difícil de arreglar.
 
 ## Resumen
 
-`SampleScene` ya se puede jugar: controlas al soldado en primera persona, disparas y te agachas, y hay 12 zombies que persiguen y atacan. También tiene HUD, pausa, pantalla de derrota y colisiones en el mapa.
+`SampleScene` ya se puede jugar: controlas al soldado en primera persona, disparas y te agachas, y hay 12 zombies que persiguen y atacan. También tiene HUD, pausa, pantalla de derrota y colisiones en el mapa. Y ahora hay una misión completa, con forma de ganar.
+
+## Novedades del 25 de diciembre
+
+### Misión «Última frecuencia»: `Assets/Mision/Mision.prefab`
+1. **Encuentra la tarjeta azul.** Sale en un sitio al azar entre 18: 13 casas y 5 campamentos del bosque.
+2. **Abre la puerta de la base** con la tarjeta.
+3. **Pide rescate por la radio** del edificio central. Llegan 5 zombies más y todos se enfurecen: te persiguen y corren un 60 % más rápido.
+4. **Llega al helicóptero** para ganar.
+
+El objetivo actual aparece en pantalla.
+
+### Zombies
+- **Oyen los disparos** a 20 m. Se cambia en `Jugador` > `Camara` > `Weapon Raycast` > *Noise Radius*. Hazlo en el prefab: cambiar solo el script no sirve.
+- **La primera muerte trae refuerzos:** 4 zombies aparecen fuera de tu vista. Se ajusta en `Horde Controller`, en el objeto `Mision`.
+
+### Bosque
+- Tiene 5 campamentos, cada uno con tienda, farol, 30 balas y un botiquín que cura 40.
+
+### Linterna y brazos
+- La linterna del arma se enciende y se apaga con **F**.
+- Los brazos y el arma siguen a la cámara al mirar arriba y abajo.
+
+### Materiales
+- **Arma:** la `GLOCK19` lleva acero y polímero (`Arma_Acero` y `Arma_Polimero`), porque sus texturas no están en el proyecto.
+- **Tus vallas:** ahora se ven como alambre y por las dos caras. Usan `Valla_malla`, asignado en `chainlink_fences.fbx.meta`. El `.fbx` no se tocó.
+- **Tu garaje:** las paredes ya se ven también por dentro. En `Brushed Metal 1` se activaron las dos caras.
 
 ## Controles
 
@@ -21,7 +49,8 @@ Fecha: 24 de diciembre de 2026. Parte de tu commit `316388b` ("Modificado").
 | Shift | Correr |
 | Espacio | Saltar |
 | C (mantener) | Agacharse |
-| E | Interactuar (aún no hay nada con qué hacerlo) |
+| E | Interactuar: tarjeta, puerta y radio |
+| F | Encender o apagar la linterna |
 | Q | EMP (bloqueado hasta recogerlo; aún no está en la escena) |
 | Esc | Pausa |
 
@@ -43,12 +72,12 @@ Los archivos `.fbx` no se modificaron, solo su configuración de importación (`
 - En `SampleScene` lleva la `GLOCK19` unida a la mano derecha. El arma está puesta en la escena, no dentro del prefab.
 
 ### Zombies: `Assets/Materiales/Zombie/Zombie.prefab`
-- Te detectan a 14 m si no hay nada en medio, y también si les disparas.
+- Te detectan a 14 m si no hay nada en medio, si oyen un disparo a 20 m o si les das.
 - Tienen 100 de vida (4 disparos) y cada golpe quita 15.
-- Hay 12: 4 en las calles, 2 en el camino, 4 en la base y 2 en el garaje.
+- Al empezar hay 12: 4 en las calles, 2 en el camino, 4 en la base y 2 en el garaje. Los demás llegan durante la misión.
 
 ### Interfaz: `Assets/Interfaz/Interfaz.prefab`
-- Barra de vida, munición, punto de mira, menú de pausa y pantalla de derrota.
+- Barra de vida, munición, punto de mira, objetivos, menú de pausa y pantallas de derrota y victoria.
 - También contiene el `GameManager`, que controla la pausa y la derrota.
 
 ### Colisiones en `SampleScene`
@@ -56,7 +85,7 @@ Los archivos `.fbx` no se modificaron, solo su configuración de importación (`
 - Las vallas frenan al jugador, pero dejan pasar las balas.
 
 ### Scripts: `Assets/Scripts/`
-Movimiento, cámara, arma, vida, IA del zombie, HUD y menús ya se usan en la escena. Hay otros escritos que **todavía no están colocados**: puertas, tarjetas, terminales, objetos para recoger, generador, torreta, EMP, objetivos y audio.
+Hay varios escritos que **todavía no están colocados** en la escena: generador, torreta, EMP y audio. El resto ya se usa.
 
 ### Escena `Prueba`
 Es una escena pequeña con suelo, jugador y zombie, para probar cosas sin tocar `SampleScene`.
@@ -83,16 +112,21 @@ Para no pisarnos: trabaja en `main`, que no editemos los dos `SampleScene` a la 
 
 ## Lo que falta
 
-- **Munición y botiquines** en el mapa.
-- **Objetivos y final:** aún no hay forma de ganar.
 - **Sonido.**
-- **Texturas de la `GLOCK19`:** se ve blanca.
+- **Texturas originales de la `GLOCK19`:** Galo, están en tu PC, en `Documents\Blender Pistola\TEXTURES` (`glock_4K_BaseColor`, `Metallic` y `Roughness`). Súbelas si quieres usarlas en lugar de los materiales de ahora.
 - **Fuente invisible en la base:** la escena usa un modelo `fbxFount` cuyo archivo no está en el proyecto desde el primer commit. **Galo, si tienes el original, súbelo junto con su `.meta`.** Si no, se puede borrar; la otra fuente sí se ve.
 - **Agacharse caminando:** no hay animación, así que el cuerpo se desliza de rodillas.
 - **En `Prueba`:** el arma cuelga del cuerpo y no de la mano, así que flota al correr.
 
 ## Qué se probó
 
-Se probó de forma automática en una copia del proyecto: movimiento, agacharse, disparo, HUD, pausa, derrota, reinicio, colisiones y los 12 zombies uno por uno.
+Se probó de forma automática en una copia del proyecto:
+- **Misión:** completa, de la tarjeta al helicóptero.
+- **Jugador:** movimiento, agacharse, disparo, linterna, HUD, pausa, derrota y reinicio.
+- **Zombies:** persecución, oído, refuerzos y furia.
+- **Mapa:** las colisiones, y que nadie cruza las 56 vallas.
+- **FPS:** unos 120 de media a 1080p en un PC con una Intel Arc B580, con los zombies quietos.
 
-**Sin comprobar:** los FPS, el ataque de varios zombies a la vez y el juego compilado (solo se probó en el editor).
+A veces sale un aviso amarillo al darle a Play: «Ran out of Graphics Ring Buffer space». No sabemos la causa exacta. Si solo sale al empezar, se puede ignorar.
+
+**Sin comprobar:** los FPS en PC menos potentes, la dificultad jugando de verdad y el juego compilado (solo se probó en el editor).

@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using FrecuenciaKynx.Core;
+using FrecuenciaKynx.Enemies;
 
 namespace FrecuenciaKynx.Combat
 {
@@ -18,6 +19,8 @@ namespace FrecuenciaKynx.Combat
         [SerializeField] private float damage = 25f;
         [SerializeField] private float range = 60f;
         [SerializeField] private float fireRate = 6f;
+        [Tooltip("Metros a los que los zombies oyen cada disparo.")]
+        [SerializeField] private float noiseRadius = 20f;
 
         [Header("Munición y recarga")]
         [SerializeField] private int magazineSize = 20;
@@ -91,10 +94,12 @@ namespace FrecuenciaKynx.Combat
             if (muzzleFlash != null) muzzleFlash.Play();
             if (audioSource != null && shootClip != null) audioSource.PlayOneShot(shootClip);
 
+            ZombieAI.MakeNoise(transform.position, noiseRadius);
+
             if (playerCamera == null) return;
 
             Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
-            if (Physics.Raycast(ray, out RaycastHit hit, range))
+            if (LineOfSight.Aim(ray, range, transform.root, out RaycastHit hit))
             {
                 IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
                 if (target != null)

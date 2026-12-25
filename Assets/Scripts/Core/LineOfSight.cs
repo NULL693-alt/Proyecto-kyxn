@@ -3,7 +3,7 @@ using UnityEngine;
 namespace FrecuenciaKynx.Core
 {
     /// <summary>
-    /// Comprobación compartida por los enemigos: el objetivo está en rango y sin paredes en medio.
+    /// Raycasts compartidos: visión de los enemigos y puntería del jugador.
     /// </summary>
     public static class LineOfSight
     {
@@ -17,6 +17,22 @@ namespace FrecuenciaKynx.Core
             return Physics.Raycast(origin, toTarget, out RaycastHit hit, range,
                        Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
                    && hit.collider.transform.IsChildOf(target.transform);
+        }
+
+        /// <summary>
+        /// Lo primero que hay delante, sin contar a quien mira: al mirar abajo, el rayo choca con su propio cuerpo.
+        /// </summary>
+        public static bool Aim(Ray ray, float range, Transform self, out RaycastHit closest)
+        {
+            closest = default;
+            bool found = false;
+            foreach (RaycastHit hit in Physics.RaycastAll(ray, range))
+            {
+                if (hit.collider.transform.IsChildOf(self) || (found && hit.distance >= closest.distance)) continue;
+                closest = hit;
+                found = true;
+            }
+            return found;
         }
     }
 }

@@ -24,6 +24,9 @@ namespace FrecuenciaKynx.Interactables
         [SerializeField] private bool requiresKeycard = false;
         [SerializeField] private string requiredKeycardId = "keycard_seguridad";
 
+        [Header("Objetivo opcional al abrirla con tarjeta")]
+        [SerializeField] private string objectiveIdOnUnlock = "";
+
         [Header("Movimiento de la puerta")]
         [SerializeField] private Transform doorLeaf;
         [SerializeField] private Vector3 openOffset = new Vector3(0f, 3.2f, 0f);
@@ -72,7 +75,7 @@ namespace FrecuenciaKynx.Interactables
             switch (currentState)
             {
                 case DoorState.Locked:
-                    return "Puerta bloqueada (Requiere tarjeta)";
+                    return "[E] Puerta bloqueada: requiere tarjeta";
                 case DoorState.Closed:
                     return "[E] Abrir puerta";
                 case DoorState.Open:
@@ -95,6 +98,10 @@ namespace FrecuenciaKynx.Interactables
                 {
                     currentState = DoorState.Open;
                     PlayClip(doorMoveClip);
+                    if (ObjectiveManager.Instance != null)
+                    {
+                        ObjectiveManager.Instance.CompleteObjective(objectiveIdOnUnlock);
+                    }
                 }
                 else
                 {

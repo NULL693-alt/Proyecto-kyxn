@@ -13,12 +13,18 @@ namespace FrecuenciaKynx.Interactables
         [SerializeField] private string promptText = "[E] Activar terminal";
         [SerializeField] private bool oneTimeUse = true;
 
+        [Header("Requisito opcional")]
+        [Tooltip("No se puede usar hasta completar este objetivo.")]
+        [SerializeField] private string requiredObjectiveId = "";
+        [SerializeField] private string lockedPromptText = "No disponible todavía";
+
         [Header("Objetivo opcional")]
         [SerializeField] private string objectiveIdToComplete = "";
 
         [Header("Acciones opcionales")]
         [SerializeField] private DoorController doorToUnlock;
         [SerializeField] private TurretAI turretToDisable;
+        [SerializeField] private GameObject objectToActivate;
 
         [Header("Audio opcional (grabación / sonido)")]
         [SerializeField] private AudioSource audioSource;
@@ -26,15 +32,20 @@ namespace FrecuenciaKynx.Interactables
 
         private bool used = false;
 
+        private bool IsLocked => !string.IsNullOrEmpty(requiredObjectiveId)
+                                 && ObjectiveManager.Instance != null
+                                 && !ObjectiveManager.Instance.IsObjectiveCompleted(requiredObjectiveId);
+
         public string GetInteractionPrompt()
         {
+            if (IsLocked) return lockedPromptText;
             if (oneTimeUse && used) return "Terminal ya activada";
             return promptText;
         }
 
         public void Interact(GameObject interactor)
         {
-            if (oneTimeUse && used) return;
+            if (IsLocked || (oneTimeUse && used)) return;
             used = true;
 
             if (audioSource != null && recordingClip != null)
@@ -50,6 +61,11 @@ namespace FrecuenciaKynx.Interactables
             if (turretToDisable != null)
             {
                 turretToDisable.DisablePermanently();
+            }
+
+            if (objectToActivate != null)
+            {
+                objectToActivate.SetActive(true);
             }
 
             if (!string.IsNullOrEmpty(objectiveIdToComplete) && ObjectiveManager.Instance != null)
