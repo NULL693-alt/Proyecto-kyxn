@@ -292,6 +292,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrecuenciaKynx.Combat.WeaponRaycast
   playerCamera: {fileID: 0}
+  weaponHolder: {fileID: 3769878631751677353}
   damage: 25
   range: 60
   fireRate: 6
@@ -451,6 +452,11 @@ Animator:
 --- !u!4 &3057479136851422602 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6c7816043430bab4cad762c3b161b308, type: 3}
+  m_PrefabInstance: {fileID: 3307014789893392993}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3769878631751677353 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1852576806548013000, guid: 6c7816043430bab4cad762c3b161b308, type: 3}
   m_PrefabInstance: {fileID: 3307014789893392993}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &4416710151716465253 stripped

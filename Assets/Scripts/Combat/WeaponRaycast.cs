@@ -7,6 +7,17 @@ using FrecuenciaKynx.Enemies;
 
 namespace FrecuenciaKynx.Combat
 {
+    [Serializable]
+    public struct WeaponStats
+    {
+        public float damage;
+        public float fireRate;
+        public float noiseRadius;
+        public int magazineSize;
+        public int reserveAmmo;
+        public float reloadTime;
+    }
+
     /// <summary>
     /// Arma principal con detección de impacto por Raycast, recarga y control de munición.
     /// </summary>
@@ -14,6 +25,10 @@ namespace FrecuenciaKynx.Combat
     {
         [Header("Referencia de cámara")]
         [SerializeField] private Camera playerCamera;
+
+        [Header("Modelo del arma")]
+        [Tooltip("Hueso de la mano del que cuelga el arma.")]
+        [SerializeField] private Transform weaponHolder;
 
         [Header("Daño y alcance")]
         [SerializeField] private float damage = 25f;
@@ -132,6 +147,34 @@ namespace FrecuenciaKynx.Combat
         {
             if (amount <= 0) return;
             reserveAmmo += amount;
+            NotifyAmmoUI();
+        }
+
+        /// <summary>
+        /// Cambia el arma actual por otra. Las balas que quedaban pasan a la reserva.
+        /// </summary>
+        public void Equip(WeaponStats stats, Transform model, Vector3 holdPosition, Quaternion holdRotation)
+        {
+            StopAllCoroutines();
+            isReloading = false;
+            nextFireTime = 0f;
+
+            damage = stats.damage;
+            fireRate = stats.fireRate;
+            noiseRadius = stats.noiseRadius;
+            reloadTime = stats.reloadTime;
+            reserveAmmo += currentAmmo + stats.reserveAmmo;
+            magazineSize = stats.magazineSize;
+            currentAmmo = magazineSize;
+
+            // Solo se oculta el modelo anterior: la linterna cuelga de él y debe seguir funcionando.
+            foreach (Renderer oldModel in weaponHolder.GetComponentsInChildren<Renderer>())
+            {
+                oldModel.enabled = false;
+            }
+
+            model.SetParent(weaponHolder, true);
+            model.SetLocalPositionAndRotation(holdPosition, holdRotation);
             NotifyAmmoUI();
         }
 
