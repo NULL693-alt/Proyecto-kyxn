@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using FrecuenciaKynx.Core;
 
 namespace FrecuenciaKynx.Player
@@ -24,7 +25,7 @@ namespace FrecuenciaKynx.Player
             if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameState.Playing)
                 return;
 
-            if (Keyboard.current?[toggleKey].wasPressedThisFrame == true)
+            if (GameInput.Pressed(toggleKey, GamepadButton.DpadUp))
             {
                 flashlight.enabled = !flashlight.enabled;
             }

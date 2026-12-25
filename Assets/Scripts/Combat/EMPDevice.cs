@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using FrecuenciaKynx.Core;
 
 namespace FrecuenciaKynx.Combat
@@ -45,7 +46,7 @@ namespace FrecuenciaKynx.Combat
                 NotifyUI();
             }
 
-            if (isUnlocked && cooldownTimer <= 0f && Keyboard.current?[activateKey].wasPressedThisFrame == true)
+            if (isUnlocked && cooldownTimer <= 0f && GameInput.Pressed(activateKey, GamepadButton.RightShoulder))
             {
                 ActivatePulse();
             }
@@ -63,7 +64,7 @@ namespace FrecuenciaKynx.Combat
             NotifyUI();
 
             if (empEffect != null) empEffect.Play();
-            if (audioSource != null && empPulseClip != null) audioSource.PlayOneShot(empPulseClip);
+            if (audioSource != null && empPulseClip != null) audioSource.PlayOneShot(empPulseClip, GameSettings.EffectsVolume);
 
             Collider[] hits = Physics.OverlapSphere(transform.position, radius);
             foreach (Collider col in hits)

@@ -101,7 +101,7 @@ namespace FrecuenciaKynx.UI
         {
             if (interactionPromptText != null)
             {
-                interactionPromptText.text = prompt;
+                interactionPromptText.text = GameSettings.UseGamepad ? prompt.Replace("[E]", "[Y]") : prompt;
             }
         }
 

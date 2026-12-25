@@ -177,7 +177,7 @@ namespace FrecuenciaKynx.Enemies
         private void PerformAttack()
         {
             if (audioSource != null && attackClip != null)
-                audioSource.PlayOneShot(attackClip);
+                audioSource.PlayOneShot(attackClip, GameSettings.EffectsVolume);
 
             // UpdateAttack ya comprobó en este frame que hay línea de visión.
             playerCollider.GetComponentInParent<IDamageable>()?.TakeDamage(damagePerShot);

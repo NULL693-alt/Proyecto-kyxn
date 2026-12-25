@@ -136,7 +136,7 @@ namespace FrecuenciaKynx.Interactables
         {
             if (audioSource != null && clip != null)
             {
-                audioSource.PlayOneShot(clip);
+                audioSource.PlayOneShot(clip, GameSettings.EffectsVolume);
             }
         }
     }

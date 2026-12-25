@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 
 namespace FrecuenciaKynx.Core
@@ -25,6 +26,8 @@ namespace FrecuenciaKynx.Core
 
         [Header("Paneles de UI")]
         [SerializeField] private GameObject pausePanel;
+        [Tooltip("Se abre desde la pausa y se cierra al reanudar.")]
+        [SerializeField] private GameObject optionsPanel;
         [SerializeField] private GameObject defeatPanel;
         [SerializeField] private GameObject missionCompletePanel;
 
@@ -49,7 +52,7 @@ namespace FrecuenciaKynx.Core
 
         private void Update()
         {
-            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true || GameInput.Pressed(Key.Escape, GamepadButton.Start))
             {
                 if (currentState == GameState.Playing)
                 {
@@ -67,6 +70,7 @@ namespace FrecuenciaKynx.Core
             currentState = newState;
 
             if (pausePanel != null) pausePanel.SetActive(false);
+            if (optionsPanel != null) optionsPanel.SetActive(false);
             if (defeatPanel != null) defeatPanel.SetActive(false);
             if (missionCompletePanel != null) missionCompletePanel.SetActive(false);
 

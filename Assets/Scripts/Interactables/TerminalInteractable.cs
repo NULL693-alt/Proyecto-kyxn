@@ -50,7 +50,7 @@ namespace FrecuenciaKynx.Interactables
 
             if (audioSource != null && recordingClip != null)
             {
-                audioSource.PlayOneShot(recordingClip);
+                audioSource.PlayOneShot(recordingClip, GameSettings.EffectsVolume);
             }
 
             if (doorToUnlock != null)

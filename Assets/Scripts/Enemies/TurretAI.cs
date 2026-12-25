@@ -105,7 +105,7 @@ namespace FrecuenciaKynx.Enemies
         private void FireAtPlayer()
         {
             if (audioSource != null && shootClip != null)
-                audioSource.PlayOneShot(shootClip);
+                audioSource.PlayOneShot(shootClip, GameSettings.EffectsVolume);
 
             // Update ya comprobó en este frame que hay línea de visión.
             playerCollider.GetComponentInParent<IDamageable>()?.TakeDamage(damagePerShot);

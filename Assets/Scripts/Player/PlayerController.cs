@@ -26,7 +26,8 @@ namespace FrecuenciaKynx.Player
 
         [Header("Audio de pasos (opcional)")]
         [SerializeField] private AudioSource footstepSource;
-        [SerializeField] private AudioClip footstepClip;
+        [Tooltip("Suena uno al azar en cada paso.")]
+        [SerializeField] private AudioClip[] footstepClips;
         [SerializeField] private float walkStepInterval = 0.5f;
         [SerializeField] private float sprintStepInterval = 0.35f;
 
@@ -129,14 +130,14 @@ namespace FrecuenciaKynx.Player
 
         private void HandleFootsteps(bool isGrounded, float moveMagnitude, bool isSprinting)
         {
-            if (footstepSource == null || footstepClip == null) return;
+            if (footstepSource == null || footstepClips.Length == 0) return;
 
             if (isGrounded && moveMagnitude > 0.2f)
             {
                 stepTimer -= Time.deltaTime;
                 if (stepTimer <= 0f)
                 {
-                    footstepSource.PlayOneShot(footstepClip);
+                    footstepSource.PlayOneShot(footstepClips[Random.Range(0, footstepClips.Length)], GameSettings.EffectsVolume);
                     stepTimer = isSprinting ? sprintStepInterval : walkStepInterval;
                 }
             }

@@ -7,7 +7,7 @@ namespace FrecuenciaKynx.Enemies
 {
     /// <summary>
     /// IA del zombie: espera, persigue al jugador si lo ve, si oye sus disparos o si le dispara, y golpea de cerca.
-    /// Los nombres de animación son los estados de Zombie.controller.
+    /// La usan también el jefe y el perro: cada Animator Controller tiene los estados Idle, Walk, Run, Attack, Hit y Death.
     /// </summary>
     [RequireComponent(typeof(NavMeshAgent))]
     [RequireComponent(typeof(EnemyHealth))]
@@ -15,6 +15,8 @@ namespace FrecuenciaKynx.Enemies
     {
         [Header("Detección y movimiento")]
         [SerializeField] private float detectionRange = 14f;
+        [Tooltip("Altura desde la que ve y golpea.")]
+        [SerializeField] private float chestHeight = 1.2f;
         [SerializeField] private float chaseSpeed = 3f;
         [Tooltip("Velocidad al ir al último lugar donde vio al jugador.")]
         [SerializeField] private float searchSpeed = 1f;
@@ -22,6 +24,8 @@ namespace FrecuenciaKynx.Enemies
         [SerializeField] private bool alwaysHunts = false;
         [Tooltip("Cuánto corre de más al enfurecerse.")]
         [SerializeField] private float enragedSpeedMultiplier = 1.6f;
+        [Tooltip("Al enfurecerse va a por el jugador esté donde esté. Los perros no: vendrían todos a la vez.")]
+        [SerializeField] private bool huntsWhenEnraged = true;
 
         [Header("Ataque")]
         [Tooltip("Distancia del pecho del zombie al cuerpo del jugador.")]
@@ -34,6 +38,15 @@ namespace FrecuenciaKynx.Enemies
         [SerializeField] private float hitDuration = 1f;
         [Tooltip("Tiempo mínimo entre reacciones a disparos, para que no quede inmóvil.")]
         [SerializeField] private float hitReactionCooldown = 3f;
+
+        [Header("Voz")]
+        [SerializeField] private AudioSource voice;
+        [Tooltip("Gruñidos que suelta de vez en cuando y al atacar.")]
+        [SerializeField] private AudioClip[] growls;
+        [Tooltip("Suena cuando empieza a perseguir al jugador.")]
+        [SerializeField] private AudioClip alertClip;
+        [SerializeField] private float minGrowlInterval = 5f;
+        [SerializeField] private float maxGrowlInterval = 14f;
 
         private static readonly List<ZombieAI> active = new List<ZombieAI>();
 
@@ -51,8 +64,10 @@ namespace FrecuenciaKynx.Enemies
         private float attackHitAt;
         private float busyUntil;
         private float nextHitReaction;
+        private float nextGrowl;
+        private float nextAlert;
 
-        private Vector3 Chest => transform.position + Vector3.up * 1.2f;
+        private Vector3 Chest => transform.position + Vector3.up * chestHeight;
 
         private void Awake()
         {
@@ -83,7 +98,7 @@ namespace FrecuenciaKynx.Enemies
         /// <summary>Corre más y persigue al jugador hasta el final, aunque no lo vea.</summary>
         public void Enrage()
         {
-            alwaysHunts = true;
+            if (huntsWhenEnraged) alwaysHunts = true;
             runMultiplier = enragedSpeedMultiplier;
         }
 
@@ -108,6 +123,7 @@ namespace FrecuenciaKynx.Enemies
             {
                 Debug.LogWarning("ZombieAI: el zombie no está sobre un NavMesh y no podrá moverse.", this);
             }
+            nextGrowl = Time.time + Random.Range(0f, maxGrowlInterval);
             Play("Idle");
         }
 
@@ -116,6 +132,8 @@ namespace FrecuenciaKynx.Enemies
             if (health.IsDead || !agent.isOnNavMesh) return;
             if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameState.Playing)
                 return;
+
+            if (Time.time >= nextGrowl) Growl();
 
             if (attackPending && Time.time >= attackHitAt)
             {
@@ -154,13 +172,17 @@ namespace FrecuenciaKynx.Enemies
 
         private void ChasePlayer()
         {
+            // Con espera: si lo pierde y lo vuelve a ver enseguida, no grita otra vez.
+            if (Time.time >= nextAlert) Say(alertClip);
+            nextAlert = Time.time + 10f;
             isSearching = true;
             heardNoise = false;
             agent.isStopped = false;
             agent.speed = chaseSpeed * runMultiplier;
             // Sin esperar, una ruta larga se reiniciaría cada frame y nunca terminaría de calcularse.
             if (!agent.pathPending) agent.SetDestination(player.position);
-            Play("Run");
+            // Si no hay camino hasta el jugador, espera quieto en vez de correr en el sitio.
+            Play(agent.velocity.sqrMagnitude > 0.1f ? "Run" : "Idle");
         }
 
         private void StartAttack()
@@ -170,6 +192,21 @@ namespace FrecuenciaKynx.Enemies
             attackHitAt = Time.time + attackHitTime;
             transform.LookAt(new Vector3(player.position.x, transform.position.y, player.position.z));
             Play("Attack", true);
+            Growl();
+        }
+
+        private void Growl()
+        {
+            if (growls.Length > 0) Say(growls[Random.Range(0, growls.Length)]);
+        }
+
+        private void Say(AudioClip clip)
+        {
+            nextGrowl = Time.time + Random.Range(minGrowlInterval, maxGrowlInterval);
+            if (voice == null || clip == null) return;
+            // Una sola voz: el sonido nuevo corta al anterior en vez de amontonarse.
+            voice.Stop();
+            voice.PlayOneShot(clip, GameSettings.EffectsVolume);
         }
 
         private void StopFor(float seconds)
@@ -207,6 +244,7 @@ namespace FrecuenciaKynx.Enemies
 
         private void HandleDeath()
         {
+            if (voice != null) voice.Stop();
             agent.enabled = false;
             foreach (Collider col in GetComponentsInChildren<Collider>()) col.enabled = false;
             Play("Death");

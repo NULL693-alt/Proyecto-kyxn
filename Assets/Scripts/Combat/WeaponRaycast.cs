@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using FrecuenciaKynx.Core;
 using FrecuenciaKynx.Enemies;
 
@@ -16,6 +17,8 @@ namespace FrecuenciaKynx.Combat
         public int magazineSize;
         public int reserveAmmo;
         public float reloadTime;
+        public AudioClip shootClip;
+        public AudioClip reloadClip;
     }
 
     /// <summary>
@@ -81,13 +84,14 @@ namespace FrecuenciaKynx.Combat
 
             if (isReloading) return;
 
-            if (Keyboard.current?[reloadKey].wasPressedThisFrame == true && currentAmmo < magazineSize && reserveAmmo > 0)
+            if (GameInput.Pressed(reloadKey, GamepadButton.West) && currentAmmo < magazineSize && reserveAmmo > 0)
             {
                 StartCoroutine(ReloadCoroutine());
                 return;
             }
 
-            if (Mouse.current?.leftButton.isPressed == true && Time.time >= nextFireTime)
+            bool firing = GameSettings.UseGamepad ? Gamepad.current.rightTrigger.isPressed : Mouse.current?.leftButton.isPressed == true;
+            if (firing && Time.time >= nextFireTime)
             {
                 if (currentAmmo > 0)
                 {
@@ -107,7 +111,7 @@ namespace FrecuenciaKynx.Combat
             NotifyAmmoUI();
 
             if (muzzleFlash != null) muzzleFlash.Play();
-            if (audioSource != null && shootClip != null) audioSource.PlayOneShot(shootClip);
+            if (audioSource != null && shootClip != null) audioSource.PlayOneShot(shootClip, GameSettings.EffectsVolume);
 
             ZombieAI.MakeNoise(transform.position, noiseRadius);
 
@@ -130,7 +134,7 @@ namespace FrecuenciaKynx.Combat
             NotifyAmmoUI();
 
             if (audioSource != null && reloadClip != null)
-                audioSource.PlayOneShot(reloadClip);
+                audioSource.PlayOneShot(reloadClip, GameSettings.EffectsVolume);
 
             yield return new WaitForSeconds(reloadTime);
 
@@ -163,6 +167,8 @@ namespace FrecuenciaKynx.Combat
             fireRate = stats.fireRate;
             noiseRadius = stats.noiseRadius;
             reloadTime = stats.reloadTime;
+            if (stats.shootClip != null) shootClip = stats.shootClip;
+            if (stats.reloadClip != null) reloadClip = stats.reloadClip;
             reserveAmmo += currentAmmo + stats.reserveAmmo;
             magazineSize = stats.magazineSize;
             currentAmmo = magazineSize;

@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using FrecuenciaKynx.Core;
 
 namespace FrecuenciaKynx.Player
@@ -38,7 +39,7 @@ namespace FrecuenciaKynx.Player
 
             CheckForInteractable();
 
-            if (currentInteractable != null && Keyboard.current?[interactKey].wasPressedThisFrame == true)
+            if (currentInteractable != null && GameInput.Pressed(interactKey, GamepadButton.North))
             {
                 currentInteractable.Interact(gameObject);
             }
