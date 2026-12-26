@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using FrecuenciaKynx.Core;
@@ -13,6 +14,16 @@ namespace FrecuenciaKynx.Player
         [Header("Velocidades")]
         [SerializeField] private float walkSpeed = 5f;
         [SerializeField] private float sprintSpeed = 8.5f;
+
+        [Header("Stamina")]
+        [SerializeField] private float maxStamina = 100f;
+        [Tooltip("Stamina por segundo que gasta al correr.")]
+        [SerializeField] private float staminaDrain = 16f;
+        [SerializeField] private float staminaRegen = 20f;
+        [Tooltip("Segundos sin correr hasta que empieza a recuperarse.")]
+        [SerializeField] private float staminaRegenDelay = 1f;
+        [Tooltip("Si se agota, no puede volver a correr hasta recuperar esta cantidad.")]
+        [SerializeField] private float exhaustedUntil = 30f;
 
         [Header("Salto y gravedad")]
         [SerializeField] private float jumpHeight = 1.4f;
@@ -35,10 +46,15 @@ namespace FrecuenciaKynx.Player
         public Vector2 MoveVelocity { get; private set; }
         public bool IsJumping { get; private set; }
         public bool IsCrouching { get; private set; }
+        /// <summary>Stamina actual y máxima.</summary>
+        public event Action<float, float> OnStaminaChanged;
 
         private CharacterController controller;
         private Vector3 velocity;
         private float stepTimer;
+        private float stamina;
+        private float staminaRegenAt;
+        private bool exhausted;
         private InputAction moveAction;
         private InputAction jumpAction;
         private InputAction sprintAction;
@@ -56,6 +72,7 @@ namespace FrecuenciaKynx.Player
             sprintAction = InputSystem.actions["Player/Sprint"];
             crouchAction = InputSystem.actions["Player/Crouch"];
 
+            stamina = maxStamina;
             standingHeight = controller.height;
             cameraTransform = GetComponentInChildren<Camera>().transform;
             standingCameraHeight = cameraTransform.localPosition.y;
@@ -76,7 +93,8 @@ namespace FrecuenciaKynx.Player
             UpdateCrouch();
 
             Vector2 move = moveAction.ReadValue<Vector2>();
-            bool isSprinting = sprintAction.IsPressed() && move.y > 0.1f && !IsCrouching;
+            bool isSprinting = sprintAction.IsPressed() && move.y > 0.1f && !IsCrouching && !exhausted;
+            UpdateStamina(isSprinting);
 
             float currentSpeed = IsCrouching ? crouchSpeed : isSprinting ? sprintSpeed : walkSpeed;
             MoveVelocity = Vector2.ClampMagnitude(move, 1f) * currentSpeed;
@@ -98,6 +116,23 @@ namespace FrecuenciaKynx.Player
             controller.Move(velocity * Time.deltaTime);
 
             HandleFootsteps(isGrounded, moveDirection.magnitude, isSprinting);
+        }
+
+        private void UpdateStamina(bool isSprinting)
+        {
+            float previous = stamina;
+            if (isSprinting)
+            {
+                stamina = Mathf.Max(0f, stamina - staminaDrain * Time.deltaTime);
+                staminaRegenAt = Time.time + staminaRegenDelay;
+                if (stamina <= 0f) exhausted = true;
+            }
+            else if (Time.time >= staminaRegenAt)
+            {
+                stamina = Mathf.Min(maxStamina, stamina + staminaRegen * Time.deltaTime);
+                if (stamina >= exhaustedUntil) exhausted = false;
+            }
+            if (stamina != previous) OnStaminaChanged?.Invoke(stamina, maxStamina);
         }
 
         private void UpdateCrouch()
@@ -137,7 +172,7 @@ namespace FrecuenciaKynx.Player
                 stepTimer -= Time.deltaTime;
                 if (stepTimer <= 0f)
                 {
-                    footstepSource.PlayOneShot(footstepClips[Random.Range(0, footstepClips.Length)], GameSettings.EffectsVolume);
+                    footstepSource.PlayOneShot(footstepClips[UnityEngine.Random.Range(0, footstepClips.Length)], GameSettings.EffectsVolume);
                     stepTimer = isSprinting ? sprintStepInterval : walkStepInterval;
                 }
             }

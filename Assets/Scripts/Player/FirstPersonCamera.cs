@@ -20,6 +20,16 @@ namespace FrecuenciaKynx.Player
         [SerializeField] private float minPitch = -80f;
         [SerializeField] private float maxPitch = 80f;
 
+        [Header("Retroceso")]
+        [Tooltip("Rapidez con la que sube la vista al disparar.")]
+        [SerializeField] private float recoilSnap = 30f;
+        [Tooltip("Rapidez con la que vuelve a su sitio.")]
+        [SerializeField] private float recoilRecovery = 4f;
+
+        /// <summary>Grados que el retroceso levanta (x) y ladea (y) la vista ahora mismo.</summary>
+        public Vector2 Recoil { get; private set; }
+
+        private Vector2 recoilTarget;
         private float xRotation = 0f;
 
         private void Start()
@@ -31,6 +41,11 @@ namespace FrecuenciaKynx.Player
 
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
+        }
+
+        public void AddRecoil(float degrees)
+        {
+            recoilTarget += new Vector2(degrees, Random.Range(-0.35f, 0.35f) * degrees);
         }
 
         private void Update()
@@ -55,7 +70,9 @@ namespace FrecuenciaKynx.Player
             xRotation -= look.y;
             xRotation = Mathf.Clamp(xRotation, minPitch, maxPitch);
 
-            transform.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+            recoilTarget *= Mathf.Exp(-recoilRecovery * Time.deltaTime);
+            Recoil = Vector2.Lerp(Recoil, recoilTarget, 1f - Mathf.Exp(-recoilSnap * Time.deltaTime));
+            transform.localRotation = Quaternion.Euler(Mathf.Max(xRotation - Recoil.x, minPitch), Recoil.y, 0f);
 
             if (playerBody != null)
             {

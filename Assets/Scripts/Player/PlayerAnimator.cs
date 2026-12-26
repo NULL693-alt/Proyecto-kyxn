@@ -16,6 +16,9 @@ namespace FrecuenciaKynx.Player
         [Tooltip("Huesos que giran con la cámara para que los brazos y el arma apunten a donde se mira.")]
         [SerializeField] private Transform[] aimBones;
 
+        [Tooltip("Metros que el arma va hacia atrás por cada grado de retroceso.")]
+        [SerializeField] private float recoilKick = 0.02f;
+
         [Header("Velocidad original de cada animación (m/s)")]
         [SerializeField] private float runClipSpeed = 3.2f;
         [SerializeField] private float backwardClipSpeed = 1.5f;
@@ -25,6 +28,7 @@ namespace FrecuenciaKynx.Player
         [SerializeField] private float jumpStartTime = 0.8f;
 
         private PlayerController controller;
+        private FirstPersonCamera playerCamera;
         private Transform cameraTransform;
         private Pose[] animatedPoses;
         private float standingHipHeight;
@@ -34,7 +38,8 @@ namespace FrecuenciaKynx.Player
         {
             controller = GetComponent<PlayerController>();
             standingHipHeight = hips.localPosition.y;
-            cameraTransform = GetComponentInChildren<Camera>().transform;
+            playerCamera = GetComponentInChildren<FirstPersonCamera>();
+            cameraTransform = playerCamera.transform;
             animatedPoses = new Pose[aimBones.Length];
             SaveAnimatedPoses();
         }
@@ -83,10 +88,11 @@ namespace FrecuenciaKynx.Player
 
             SaveAnimatedPoses();
             Vector3 pivot = cameraTransform.position;
+            Vector3 kick = -cameraTransform.forward * (playerCamera.Recoil.x * recoilKick);
             Quaternion pitch = cameraTransform.rotation * Quaternion.Inverse(transform.rotation);
             foreach (Transform bone in aimBones)
             {
-                bone.SetPositionAndRotation(pivot + pitch * (bone.position - pivot), pitch * bone.rotation);
+                bone.SetPositionAndRotation(pivot + kick + pitch * (bone.position - pivot), pitch * bone.rotation);
             }
         }
 

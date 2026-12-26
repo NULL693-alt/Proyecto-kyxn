@@ -18,7 +18,8 @@ namespace FrecuenciaKynx.Interactables
             noiseRadius = 30f,
             magazineSize = 25,
             reserveAmmo = 50,
-            reloadTime = 2.5f
+            reloadTime = 2.5f,
+            recoil = 1.1f
         };
 
         [Header("Colocación respecto a la mano")]

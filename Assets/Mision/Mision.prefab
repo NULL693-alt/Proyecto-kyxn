@@ -1043,6 +1043,37 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1021185062339875046
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2318532031854200490}
+  m_Layer: 0
+  m_Name: Punta
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2318532031854200490
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021185062339875046}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.449311, y: 0.038165, z: -0.083577}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 653794625034738342}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1084826835673703360
 GameObject:
   m_ObjectHideFlags: 0
@@ -4771,6 +4802,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 475213027040205905}
+  - {fileID: 2318532031854200490}
   m_Father: {fileID: 6645981233248372458}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &2437824024363017565
@@ -4814,6 +4846,8 @@ MonoBehaviour:
     magazineSize: 25
     reserveAmmo: 50
     reloadTime: 2.5
+    recoil: 1.1
+    muzzle: {fileID: 2318532031854200490}
     shootClip: {fileID: 8300000, guid: 5db3955cc374228488d33ef1fe6765a2, type: 3}
     reloadClip: {fileID: 8300000, guid: 5caa20b13a4895f4f82d797b999fe015, type: 3}
   holdPosition: {x: 0.007051669, y: 0.29479253, z: 0.09887113}

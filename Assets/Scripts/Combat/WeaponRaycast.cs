@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using FrecuenciaKynx.Core;
 using FrecuenciaKynx.Enemies;
+using FrecuenciaKynx.Player;
 
 namespace FrecuenciaKynx.Combat
 {
@@ -17,6 +18,10 @@ namespace FrecuenciaKynx.Combat
         public int magazineSize;
         public int reserveAmmo;
         public float reloadTime;
+        [Tooltip("Grados que sube la vista con cada disparo.")]
+        public float recoil;
+        [Tooltip("Punta del cañón, de donde sale la bala.")]
+        public Transform muzzle;
         public AudioClip shootClip;
         public AudioClip reloadClip;
     }
@@ -24,6 +29,7 @@ namespace FrecuenciaKynx.Combat
     /// <summary>
     /// Arma principal con detección de impacto por Raycast, recarga y control de munición.
     /// </summary>
+    [DefaultExecutionOrder(10)] // Dibuja el disparo después de que PlayerAnimator coloque los brazos.
     public class WeaponRaycast : MonoBehaviour
     {
         [Header("Referencia de cámara")]
@@ -32,11 +38,15 @@ namespace FrecuenciaKynx.Combat
         [Header("Modelo del arma")]
         [Tooltip("Hueso de la mano del que cuelga el arma.")]
         [SerializeField] private Transform weaponHolder;
+        [Tooltip("Punta del cañón, de donde sale la bala.")]
+        [SerializeField] private Transform muzzle;
 
         [Header("Daño y alcance")]
         [SerializeField] private float damage = 25f;
         [SerializeField] private float range = 60f;
         [SerializeField] private float fireRate = 6f;
+        [Tooltip("Grados que sube la vista con cada disparo.")]
+        [SerializeField] private float recoil = 2.2f;
         [Tooltip("Metros a los que los zombies oyen cada disparo.")]
         [SerializeField] private float noiseRadius = 20f;
 
@@ -52,6 +62,14 @@ namespace FrecuenciaKynx.Combat
         [SerializeField] private AudioClip shootClip;
         [SerializeField] private AudioClip reloadClip;
         [SerializeField] private ParticleSystem muzzleFlash;
+        [Tooltip("Estela de la bala. El daño es instantáneo; esto solo se ve.")]
+        [SerializeField] private ParticleSystem tracer;
+        [SerializeField] private float tracerSpeed = 120f;
+        [Tooltip("Metros que mide la estela.")]
+        [SerializeField] private float tracerLength = 3f;
+        [SerializeField] private ParticleSystem impact;
+        [SerializeField] private Color impactColor = new Color(1f, 0.75f, 0.35f);
+        [SerializeField] private Color enemyImpactColor = new Color(0.14f, 0.008f, 0.006f);
 
         public int CurrentAmmo => currentAmmo;
         public int ReserveAmmo => reserveAmmo;
@@ -61,6 +79,8 @@ namespace FrecuenciaKynx.Combat
 
         private float nextFireTime = 0f;
         private bool isReloading = false;
+        private FirstPersonCamera view;
+        private Vector3? shotEnd;
 
         private void Awake()
         {
@@ -70,6 +90,7 @@ namespace FrecuenciaKynx.Combat
                 if (playerCamera == null)
                     playerCamera = Camera.main;
             }
+            view = playerCamera.GetComponent<FirstPersonCamera>();
         }
 
         private void Start()
@@ -110,7 +131,6 @@ namespace FrecuenciaKynx.Combat
             currentAmmo--;
             NotifyAmmoUI();
 
-            if (muzzleFlash != null) muzzleFlash.Play();
             if (audioSource != null && shootClip != null) audioSource.PlayOneShot(shootClip, GameSettings.EffectsVolume);
 
             ZombieAI.MakeNoise(transform.position, noiseRadius);
@@ -118,6 +138,7 @@ namespace FrecuenciaKynx.Combat
             if (playerCamera == null) return;
 
             Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
+            Vector3 end = ray.GetPoint(range);
             if (LineOfSight.Aim(ray, range, transform.root, out RaycastHit hit))
             {
                 IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
@@ -125,7 +146,37 @@ namespace FrecuenciaKynx.Combat
                 {
                     target.TakeDamage(damage);
                 }
+
+                end = hit.point;
+                impact.transform.SetPositionAndRotation(hit.point, Quaternion.LookRotation(hit.normal));
+                impact.Emit(new ParticleSystem.EmitParams { startColor = target != null ? enemyImpactColor : impactColor }, 12);
             }
+
+            shotEnd = end;
+            if (view != null) view.AddRecoil(recoil);
+        }
+
+        private void LateUpdate()
+        {
+            if (shotEnd == null) return;
+            Vector3 end = shotEnd.Value;
+            shotEnd = null;
+
+            Vector3 start = muzzle.position;
+            muzzleFlash.transform.position = start;
+            muzzleFlash.Play();
+
+            // La estela queda detrás de la partícula: empieza adelantada para no salir por detrás del arma.
+            Vector3 path = end - start;
+            float distance = path.magnitude - tracerLength;
+            if (distance <= 0f) return;
+            Vector3 direction = path.normalized;
+            tracer.Emit(new ParticleSystem.EmitParams
+            {
+                position = start + direction * tracerLength,
+                velocity = direction * tracerSpeed,
+                startLifetime = distance / tracerSpeed
+            }, 1);
         }
 
         private IEnumerator ReloadCoroutine()
@@ -167,6 +218,8 @@ namespace FrecuenciaKynx.Combat
             fireRate = stats.fireRate;
             noiseRadius = stats.noiseRadius;
             reloadTime = stats.reloadTime;
+            recoil = stats.recoil;
+            muzzle = stats.muzzle;
             if (stats.shootClip != null) shootClip = stats.shootClip;
             if (stats.reloadClip != null) reloadClip = stats.reloadClip;
             reserveAmmo += currentAmmo + stats.reserveAmmo;
