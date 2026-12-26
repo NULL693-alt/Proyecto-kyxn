@@ -323,6 +323,8 @@ GameObject:
   - component: {fileID: 383208588947410471}
   - component: {fileID: 7892101262952281891}
   - component: {fileID: 6593432195748731143}
+  - component: {fileID: 432042286970378693}
+  - component: {fileID: 5940735176649912512}
   m_Layer: 5
   m_Name: Salir
   m_TagString: Untagged
@@ -444,6 +446,37 @@ MonoBehaviour:
           m_StringArgument: Menu
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &432042286970378693
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2766231818446621114}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &5940735176649912512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2766231818446621114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ced7dc874a6e704d971c8426bd6c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrecuenciaKynx.UI.MenuButtonAnimation
+  delay: 0.05
+  enterTime: 0.35
+  enterDistance: 160
+  hoverScale: 1.1
+  hoverColor: {r: 1, g: 0.75, b: 0.25, a: 1}
+  pressedTextScale: 0.85
+  speed: 16
 --- !u!1 &2927220585955614192
 GameObject:
   m_ObjectHideFlags: 0
@@ -1079,6 +1112,8 @@ GameObject:
   - component: {fileID: 3980605263054974895}
   - component: {fileID: 5056760776222413100}
   - component: {fileID: 910824478179699813}
+  - component: {fileID: 8523361885941645897}
+  - component: {fileID: 3979397313788375834}
   m_Layer: 5
   m_Name: Continuar
   m_TagString: Untagged
@@ -1200,6 +1235,37 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &8523361885941645897
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3514139535003647499}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &3979397313788375834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3514139535003647499}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ced7dc874a6e704d971c8426bd6c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrecuenciaKynx.UI.MenuButtonAnimation
+  delay: 0
+  enterTime: 0.35
+  enterDistance: 160
+  hoverScale: 1.1
+  hoverColor: {r: 1, g: 0.75, b: 0.25, a: 1}
+  pressedTextScale: 0.85
+  speed: 16
 --- !u!1 &3716285665768890121
 GameObject:
   m_ObjectHideFlags: 0
@@ -1646,6 +1712,8 @@ GameObject:
   - component: {fileID: 1091609494062785440}
   - component: {fileID: 5609373433252591206}
   - component: {fileID: 5474305253174659619}
+  - component: {fileID: 1268434463527438604}
+  - component: {fileID: 7684452728133395854}
   m_Layer: 5
   m_Name: Salir
   m_TagString: Untagged
@@ -1767,6 +1835,37 @@ MonoBehaviour:
           m_StringArgument: Menu
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &1268434463527438604
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5428892615993034558}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &7684452728133395854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5428892615993034558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ced7dc874a6e704d971c8426bd6c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrecuenciaKynx.UI.MenuButtonAnimation
+  delay: 0.05
+  enterTime: 0.35
+  enterDistance: 160
+  hoverScale: 1.1
+  hoverColor: {r: 1, g: 0.75, b: 0.25, a: 1}
+  pressedTextScale: 0.85
+  speed: 16
 --- !u!1 &5464769696316296706
 GameObject:
   m_ObjectHideFlags: 0
@@ -2467,6 +2566,8 @@ GameObject:
   - component: {fileID: 6560946613748790645}
   - component: {fileID: 157743774910514474}
   - component: {fileID: 1692262701313996722}
+  - component: {fileID: 3135638099161045960}
+  - component: {fileID: 1917536659254289122}
   m_Layer: 5
   m_Name: Reiniciar
   m_TagString: Untagged
@@ -2588,6 +2689,37 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &3135638099161045960
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6394076219688818939}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &1917536659254289122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6394076219688818939}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ced7dc874a6e704d971c8426bd6c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrecuenciaKynx.UI.MenuButtonAnimation
+  delay: 0
+  enterTime: 0.35
+  enterDistance: 160
+  hoverScale: 1.1
+  hoverColor: {r: 1, g: 0.75, b: 0.25, a: 1}
+  pressedTextScale: 0.85
+  speed: 16
 --- !u!1 &6533744928567372009
 GameObject:
   m_ObjectHideFlags: 0
@@ -3042,6 +3174,8 @@ GameObject:
   - component: {fileID: 958483908777863314}
   - component: {fileID: 1424977224226373863}
   - component: {fileID: 3125766971147386105}
+  - component: {fileID: 8604501693431153041}
+  - component: {fileID: 2472626343989171170}
   m_Layer: 5
   m_Name: Reiniciar
   m_TagString: Untagged
@@ -3163,6 +3297,37 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &8604501693431153041
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7724115063371928059}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &2472626343989171170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7724115063371928059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ced7dc874a6e704d971c8426bd6c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrecuenciaKynx.UI.MenuButtonAnimation
+  delay: 0.1
+  enterTime: 0.35
+  enterDistance: 160
+  hoverScale: 1.1
+  hoverColor: {r: 1, g: 0.75, b: 0.25, a: 1}
+  pressedTextScale: 0.85
+  speed: 16
 --- !u!1 &7746842783630899181
 GameObject:
   m_ObjectHideFlags: 0
@@ -3175,6 +3340,8 @@ GameObject:
   - component: {fileID: 2449280875732696439}
   - component: {fileID: 7715613767170405133}
   - component: {fileID: 6143232846429693347}
+  - component: {fileID: 1434313836818758988}
+  - component: {fileID: 1990998125913945232}
   m_Layer: 5
   m_Name: Reiniciar
   m_TagString: Untagged
@@ -3296,6 +3463,37 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &1434313836818758988
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7746842783630899181}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &1990998125913945232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7746842783630899181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ced7dc874a6e704d971c8426bd6c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrecuenciaKynx.UI.MenuButtonAnimation
+  delay: 0
+  enterTime: 0.35
+  enterDistance: 160
+  hoverScale: 1.1
+  hoverColor: {r: 1, g: 0.75, b: 0.25, a: 1}
+  pressedTextScale: 0.85
+  speed: 16
 --- !u!1 &7794085321816193405
 GameObject:
   m_ObjectHideFlags: 0
@@ -3308,6 +3506,8 @@ GameObject:
   - component: {fileID: 6556900054033737896}
   - component: {fileID: 1684970877400889987}
   - component: {fileID: 4631678175988992138}
+  - component: {fileID: 5912096238597032374}
+  - component: {fileID: 7600427577778306442}
   m_Layer: 5
   m_Name: Opciones
   m_TagString: Untagged
@@ -3429,6 +3629,37 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!225 &5912096238597032374
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7794085321816193405}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &7600427577778306442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7794085321816193405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ced7dc874a6e704d971c8426bd6c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrecuenciaKynx.UI.MenuButtonAnimation
+  delay: 0.05
+  enterTime: 0.35
+  enterDistance: 160
+  hoverScale: 1.1
+  hoverColor: {r: 1, g: 0.75, b: 0.25, a: 1}
+  pressedTextScale: 0.85
+  speed: 16
 --- !u!1 &7979290906938752690
 GameObject:
   m_ObjectHideFlags: 0
@@ -3441,6 +3672,8 @@ GameObject:
   - component: {fileID: 7309631083637917580}
   - component: {fileID: 7366728177411522664}
   - component: {fileID: 5102639194408833086}
+  - component: {fileID: 1355115554253240107}
+  - component: {fileID: 2228160654250439731}
   m_Layer: 5
   m_Name: Salir
   m_TagString: Untagged
@@ -3562,6 +3795,37 @@ MonoBehaviour:
           m_StringArgument: Menu
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &1355115554253240107
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7979290906938752690}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &2228160654250439731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7979290906938752690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ced7dc874a6e704d971c8426bd6c9e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FrecuenciaKynx.UI.MenuButtonAnimation
+  delay: 0.15
+  enterTime: 0.35
+  enterDistance: 160
+  hoverScale: 1.1
+  hoverColor: {r: 1, g: 0.75, b: 0.25, a: 1}
+  pressedTextScale: 0.85
+  speed: 16
 --- !u!1 &8026794663029168122
 GameObject:
   m_ObjectHideFlags: 0
