@@ -66,7 +66,11 @@ namespace FrecuenciaKynx.UI
 
         public void OnQuitClicked()
         {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false; // Application.Quit no hace nada dentro del editor.
+#else
             Application.Quit();
+#endif
         }
     }
 }
