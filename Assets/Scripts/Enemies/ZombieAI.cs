@@ -195,6 +195,17 @@ namespace FrecuenciaKynx.Enemies
             Growl();
         }
 
+        /// <summary>Hace una animación especial (el salto del jefe) si no está ocupado. Los disparos no la cortan.</summary>
+        public bool TryAction(string animation, float seconds)
+        {
+            if (health.IsDead || !agent.isOnNavMesh || Time.time < busyUntil) return false;
+            StopFor(seconds);
+            nextHitReaction = Mathf.Max(nextHitReaction, busyUntil);
+            Play(animation, true);
+            Growl();
+            return true;
+        }
+
         private void Growl()
         {
             if (growls.Length > 0) Say(growls[Random.Range(0, growls.Length)]);
@@ -216,7 +227,7 @@ namespace FrecuenciaKynx.Enemies
             busyUntil = Time.time + seconds;
         }
 
-        private bool CanSeePlayer()
+        public bool CanSeePlayer()
         {
             return LineOfSight.CanSee(Chest, playerCollider, detectionRange);
         }

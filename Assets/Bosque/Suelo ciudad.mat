@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Suelo ciudad
+  m_Shader: {fileID: 4800000, guid: 74f57098491c30842ac341810222a780, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _Bosque:
+        m_Texture: {fileID: 2800000, guid: 0298ad0f056063c47b3a849a3f3c4367, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cemento:
+        m_Texture: {fileID: 2800000, guid: 840dc4eedaa516642b44046325175eff, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _CementoNormal:
+        m_Texture: {fileID: 2800000, guid: 6832d482d7488df4aa8677bf4c36a5e0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Ancho: 2.6
+    - _Hundir: 0.08
+    - _MetrosBosque: 9
+    - _MetrosCemento: 5
+    m_Colors:
+    - _Color: {r: 0.54999995, g: 0.53999996, b: 0.52, a: 1}
+    - _MedioTamano: {r: 35, g: 31, b: 2.2, a: 2}
+    - _Tierra: {r: 0.29999998, g: 0.24999997, b: 0.17999998, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

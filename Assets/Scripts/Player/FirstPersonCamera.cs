@@ -26,10 +26,16 @@ namespace FrecuenciaKynx.Player
         [Tooltip("Rapidez con la que vuelve a su sitio.")]
         [SerializeField] private float recoilRecovery = 4f;
 
+        [Header("Temblor")]
+        [Tooltip("Rapidez con la que se calma.")]
+        [SerializeField] private float shakeRecovery = 5f;
+        [SerializeField] private float shakeFrequency = 22f;
+
         /// <summary>Grados que el retroceso levanta (x) y ladea (y) la vista ahora mismo.</summary>
         public Vector2 Recoil { get; private set; }
 
         private Vector2 recoilTarget;
+        private float shake;
         private float xRotation = 0f;
 
         private void Start()
@@ -46,6 +52,12 @@ namespace FrecuenciaKynx.Player
         public void AddRecoil(float degrees)
         {
             recoilTarget += new Vector2(degrees, Random.Range(-0.35f, 0.35f) * degrees);
+        }
+
+        /// <summary>Hace temblar la vista esos grados; se calma sola.</summary>
+        public void Shake(float degrees)
+        {
+            shake = Mathf.Max(shake, degrees);
         }
 
         private void Update()
@@ -72,7 +84,11 @@ namespace FrecuenciaKynx.Player
 
             recoilTarget *= Mathf.Exp(-recoilRecovery * Time.deltaTime);
             Recoil = Vector2.Lerp(Recoil, recoilTarget, 1f - Mathf.Exp(-recoilSnap * Time.deltaTime));
-            transform.localRotation = Quaternion.Euler(Mathf.Max(xRotation - Recoil.x, minPitch), Recoil.y, 0f);
+            shake *= Mathf.Exp(-shakeRecovery * Time.deltaTime);
+            float noiseTime = Time.time * shakeFrequency;
+            Vector3 tremor = new Vector3(Mathf.PerlinNoise(noiseTime, 0f) - 0.5f, Mathf.PerlinNoise(noiseTime, 10f) - 0.5f,
+                Mathf.PerlinNoise(noiseTime, 20f) - 0.5f) * (2f * shake);
+            transform.localRotation = Quaternion.Euler(Mathf.Max(xRotation - Recoil.x, minPitch) + tremor.x, Recoil.y + tremor.y, tremor.z);
 
             if (playerBody != null)
             {
