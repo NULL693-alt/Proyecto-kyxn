@@ -74,11 +74,14 @@ namespace FrecuenciaKynx.Combat
         public int CurrentAmmo => currentAmmo;
         public int ReserveAmmo => reserveAmmo;
         public bool IsReloading => isReloading;
+        /// <summary>Avance de la recarga, de 0 a 1.</summary>
+        public float ReloadProgress => Mathf.Clamp01((Time.time - reloadStartTime) / reloadTime);
 
         public event Action<int, int, bool> OnAmmoChanged;
 
         private float nextFireTime = 0f;
         private bool isReloading = false;
+        private float reloadStartTime;
         private FirstPersonCamera view;
         private Vector3? shotEnd;
 
@@ -182,6 +185,7 @@ namespace FrecuenciaKynx.Combat
         private IEnumerator ReloadCoroutine()
         {
             isReloading = true;
+            reloadStartTime = Time.time;
             NotifyAmmoUI();
 
             if (audioSource != null && reloadClip != null)

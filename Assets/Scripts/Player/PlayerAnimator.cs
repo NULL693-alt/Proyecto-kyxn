@@ -1,4 +1,5 @@
 using UnityEngine;
+using FrecuenciaKynx.Combat;
 
 namespace FrecuenciaKynx.Player
 {
@@ -10,6 +11,7 @@ namespace FrecuenciaKynx.Player
     public class PlayerAnimator : MonoBehaviour
     {
         private static readonly int MoveSpeed = Animator.StringToHash("MoveSpeed");
+        private static readonly int ReloadProgress = Animator.StringToHash("ReloadProgress");
 
         [SerializeField] private Animator animator;
         [SerializeField] private Transform hips;
@@ -28,6 +30,7 @@ namespace FrecuenciaKynx.Player
         [SerializeField] private float jumpStartTime = 0.8f;
 
         private PlayerController controller;
+        private WeaponRaycast weapon;
         private FirstPersonCamera playerCamera;
         private Transform cameraTransform;
         private Pose[] animatedPoses;
@@ -37,6 +40,7 @@ namespace FrecuenciaKynx.Player
         private void Awake()
         {
             controller = GetComponent<PlayerController>();
+            weapon = GetComponentInChildren<WeaponRaycast>();
             standingHipHeight = hips.localPosition.y;
             playerCamera = GetComponentInChildren<FirstPersonCamera>();
             cameraTransform = playerCamera.transform;
@@ -54,7 +58,13 @@ namespace FrecuenciaKynx.Player
 
             Vector2 velocity = controller.MoveVelocity;
 
-            if (controller.IsJumping)
+            if (weapon.IsReloading)
+            {
+                // El avance manda sobre la animación: dura lo que tarda cada arma y no se reinicia al cambiar de postura.
+                animator.SetFloat(ReloadProgress, weapon.ReloadProgress);
+                Play(ReloadAnimation(velocity), 1f);
+            }
+            else if (controller.IsJumping)
             {
                 Play("Jump", 1f, jumpStartTime);
             }
@@ -79,6 +89,13 @@ namespace FrecuenciaKynx.Player
             {
                 Play("Backward", velocity.magnitude / backwardClipSpeed);
             }
+        }
+
+        private string ReloadAnimation(Vector2 velocity)
+        {
+            if (controller.IsCrouching) return "ReloadCrouch";
+            if (velocity.sqrMagnitude < 0.01f) return "ReloadIdle";
+            return controller.IsSprinting ? "ReloadRun" : "ReloadWalk";
         }
 
         private void LateUpdate()

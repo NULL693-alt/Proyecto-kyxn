@@ -46,6 +46,7 @@ namespace FrecuenciaKynx.Player
         public Vector2 MoveVelocity { get; private set; }
         public bool IsJumping { get; private set; }
         public bool IsCrouching { get; private set; }
+        public bool IsSprinting { get; private set; }
         /// <summary>Stamina actual y máxima.</summary>
         public event Action<float, float> OnStaminaChanged;
 
@@ -94,6 +95,7 @@ namespace FrecuenciaKynx.Player
 
             Vector2 move = moveAction.ReadValue<Vector2>();
             bool isSprinting = sprintAction.IsPressed() && move.y > 0.1f && !IsCrouching && !exhausted;
+            IsSprinting = isSprinting;
             UpdateStamina(isSprinting);
 
             float currentSpeed = IsCrouching ? crouchSpeed : isSprinting ? sprintSpeed : walkSpeed;
