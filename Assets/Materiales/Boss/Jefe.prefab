@@ -2393,7 +2393,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bfc8d39bb48c9a4ea168665ce159fd4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrecuenciaKynx.Enemies.EnemyHealth
-  maxHealth: 1500
+  maxHealth: 3000
   currentHealth: 0
   destroyDelay: 6
   objectiveIdOnDeath: 
