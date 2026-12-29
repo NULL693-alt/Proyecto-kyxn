@@ -252,10 +252,12 @@ namespace FrecuenciaKynx.Enemies
 
         private void Play(string animation, bool restart = false)
         {
-            if (animator == null || (currentAnimation == animation && !restart)) return;
-            currentAnimation = animation;
+            if (animator == null) return;
             // Solo se acelera la carrera: los golpes dependen de la duración original.
+            // Va antes de salir: puede enfurecerse cuando ya está corriendo.
             animator.speed = animation == "Run" ? runMultiplier : 1f;
+            if (currentAnimation == animation && !restart) return;
+            currentAnimation = animation;
             animator.CrossFadeInFixedTime(animation, 0.15f, 0, 0f);
         }
 

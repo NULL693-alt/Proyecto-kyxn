@@ -34,7 +34,8 @@ namespace FrecuenciaKynx.Interactables
             if (pickupType == PickupType.Health)
             {
                 PlayerHealth health = interactor.GetComponent<PlayerHealth>();
-                if (health != null) health.Heal(value);
+                if (health == null || health.CurrentHealth >= health.MaxHealth) return; // Con la vida llena no se gasta.
+                health.Heal(value);
             }
             else if (pickupType == PickupType.EMP)
             {

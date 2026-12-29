@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -63,6 +64,12 @@ namespace FrecuenciaKynx.Core
                     SetState(GameState.Playing);
                 }
             }
+
+            // Las opciones tapan la pausa: sin ocultarla, el mando podría pasar a sus botones.
+            if (currentState == GameState.Paused && pausePanel != null && optionsPanel != null)
+            {
+                pausePanel.SetActive(!optionsPanel.activeSelf);
+            }
         }
 
         public void SetState(GameState newState)
@@ -123,10 +130,14 @@ namespace FrecuenciaKynx.Core
 
         public void ResumeGame()
         {
-            if (currentState == GameState.Paused)
-            {
-                SetState(GameState.Playing);
-            }
+            if (currentState == GameState.Paused) StartCoroutine(ResumeNextFrame());
+        }
+
+        private IEnumerator ResumeNextFrame()
+        {
+            // Con el mando, el mismo botón que pulsa "Continuar" haría saltar al jugador.
+            yield return null;
+            if (currentState == GameState.Paused) SetState(GameState.Playing);
         }
 
         public void RestartMission()

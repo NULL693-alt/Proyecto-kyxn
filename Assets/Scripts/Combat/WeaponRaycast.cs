@@ -139,7 +139,8 @@ namespace FrecuenciaKynx.Combat
 
             Ray ray = new Ray(playerCamera.transform.position, playerCamera.transform.forward);
             Vector3 end = ray.GetPoint(range);
-            if (LineOfSight.Aim(ray, range, transform.root, out RaycastHit hit))
+            // Sin triggers: si no, los objetos por recoger pararían las balas.
+            if (LineOfSight.Aim(ray, range, transform.root, QueryTriggerInteraction.Ignore, out RaycastHit hit))
             {
                 IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
                 if (target != null)

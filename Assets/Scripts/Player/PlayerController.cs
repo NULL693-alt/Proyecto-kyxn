@@ -113,7 +113,9 @@ namespace FrecuenciaKynx.Player
             }
 
             velocity.y += gravity * Time.deltaTime;
-            controller.Move(velocity * Time.deltaTime);
+            CollisionFlags hit = controller.Move(velocity * Time.deltaTime);
+            // Al dar con el techo deja de subir; si no, se quedaría pegado a él.
+            if ((hit & CollisionFlags.Above) != 0 && velocity.y > 0f) velocity.y = 0f;
 
             HandleFootsteps(isGrounded, moveDirection.magnitude, isSprinting);
         }

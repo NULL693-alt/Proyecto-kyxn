@@ -40,6 +40,15 @@ namespace FrecuenciaKynx.UI
                 dropdown.onValueChanged.AddListener(_ => Apply());
             foreach (Toggle toggle in new[] { vSync, invertY })
                 toggle.onValueChanged.AddListener(_ => Apply());
+
+            // Con el mando hay que ver qué control está seleccionado.
+            foreach (Selectable control in new Selectable[]
+                { masterVolume, musicVolume, effectsVolume, sensitivity, screenMode, frameRate, device, vSync, invertY })
+            {
+                ColorBlock colors = control.colors;
+                colors.selectedColor = new Color(1f, 0.75f, 0.25f);
+                control.colors = colors;
+            }
         }
 
         private void OnDisable()

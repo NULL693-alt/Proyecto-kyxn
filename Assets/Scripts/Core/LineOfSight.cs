@@ -22,11 +22,11 @@ namespace FrecuenciaKynx.Core
         /// <summary>
         /// Lo primero que hay delante, sin contar a quien mira: al mirar abajo, el rayo choca con su propio cuerpo.
         /// </summary>
-        public static bool Aim(Ray ray, float range, Transform self, out RaycastHit closest)
+        public static bool Aim(Ray ray, float range, Transform self, QueryTriggerInteraction triggers, out RaycastHit closest)
         {
             closest = default;
             bool found = false;
-            foreach (RaycastHit hit in Physics.RaycastAll(ray, range))
+            foreach (RaycastHit hit in Physics.RaycastAll(ray, range, Physics.DefaultRaycastLayers, triggers))
             {
                 if (hit.collider.transform.IsChildOf(self) || (found && hit.distance >= closest.distance)) continue;
                 closest = hit;
