@@ -15,6 +15,7 @@ namespace FrecuenciaKynx.Core
 
         public static float MasterVolume { get => PlayerPrefs.GetFloat("VolumenGeneral", 1f); set => PlayerPrefs.SetFloat("VolumenGeneral", value); }
         public static float MusicVolume { get => PlayerPrefs.GetFloat("VolumenMusica", 1f); set => PlayerPrefs.SetFloat("VolumenMusica", value); }
+        public static bool MenuMusic { get => PlayerPrefs.GetInt("MusicaMenu", 1) == 1; set => PlayerPrefs.SetInt("MusicaMenu", value ? 1 : 0); }
         public static float EffectsVolume { get => PlayerPrefs.GetFloat("VolumenEfectos", 1f); set => PlayerPrefs.SetFloat("VolumenEfectos", value); }
 
         public static int ScreenModeIndex { get => PlayerPrefs.GetInt("ModoPantalla", 2); set => PlayerPrefs.SetInt("ModoPantalla", value); }

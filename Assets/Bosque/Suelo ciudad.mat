@@ -28,11 +28,11 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Cemento:
-        m_Texture: {fileID: 2800000, guid: 840dc4eedaa516642b44046325175eff, type: 3}
+        m_Texture: {fileID: 2800000, guid: 3b096d6efec74adb8a13160456d01237, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _CementoNormal:
-        m_Texture: {fileID: 2800000, guid: 6832d482d7488df4aa8677bf4c36a5e0, type: 3}
+        m_Texture: {fileID: 2800000, guid: 636295e4032046b9abb4845f5f365531, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
@@ -42,7 +42,7 @@ Material:
     - _MetrosBosque: 9
     - _MetrosCemento: 5
     m_Colors:
-    - _Color: {r: 0.54999995, g: 0.53999996, b: 0.52, a: 1}
+    - _Color: {r: 0.75, g: 0.75, b: 0.75, a: 1}
     - _MedioTamano: {r: 35, g: 31, b: 2.2, a: 2}
     - _Tierra: {r: 0.29999998, g: 0.24999997, b: 0.17999998, a: 1}
   m_BuildTextureStacks: []

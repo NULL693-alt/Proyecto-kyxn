@@ -1,4 +1,4 @@
-// Suelo de la ciudad: cemento gastado que se va cubriendo de bosque hacia el borde.
+// Suelo de la ciudad: pavimento (cemento o adoquines) que se va cubriendo de bosque hacia el borde.
 Shader "Frecuencia Kynx/Suelo ciudad"
 {
     Properties
