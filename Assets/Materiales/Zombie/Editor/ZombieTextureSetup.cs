@@ -89,7 +89,7 @@ public static class ZombieTextureSetup
 
     static Texture2D Tex(int set, string name, bool srgb, bool normal)
     {
-        var path = $"{Root}/Texture set {set}/1_{name}.tga";
+        var path = $"{Root}/Texture set {set}/1_{name}.png";
         var ti = AssetImporter.GetAtPath(path) as TextureImporter;
         if (ti == null) throw new System.Exception("Falta la textura " + path);
         var type = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;

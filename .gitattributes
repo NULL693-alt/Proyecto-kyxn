@@ -1,2 +1,6 @@
 *.[fF][bB][xX] filter=lfs diff=lfs merge=lfs -text
 *.[tT][gG][aA] filter=lfs diff=lfs merge=lfs -text
+
+# Texturas grandes del jefe y los zombies
+Assets/Materiales/Boss/Zombie?monster/Textures/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/Materiales/Zombie/Texture?set?*/*.png filter=lfs diff=lfs merge=lfs -text
